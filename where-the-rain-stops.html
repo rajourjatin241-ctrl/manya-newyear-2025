@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where the Rain Stops</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #24243e 0%, #302b63 50%, #0f0c29 100%);
+            color: #2c3e50;
+            line-height: 1.8;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 80%, white, transparent);
+            background-size: 200% 200%;
+            opacity: 0.3;
+            animation: twinkle 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.5);
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 50px 50px, 80px 80px;
+            background-position: 0 0, 25px 25px;
+            animation: rain 20s linear infinite;
+            opacity: 0.4;
+        }
+        
+        @keyframes rain {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0%); }
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            font-style: italic;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .content {
+            padding: 60px 70px 70px;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .story-text {
+            font-size: 1.15em;
+            text-align: justify;
+            margin-bottom: 32px;
+            text-indent: 2em;
+            color: #34495e;
+            line-height: 1.9;
+        }
+        
+        .story-text:first-of-type {
+            font-size: 1.2em;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .story-text:first-of-type::first-letter {
+            font-size: 5em;
+            line-height: 0.8;
+            float: left;
+            margin: 15px 15px 0 0;
+            color: #667eea;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(102, 126, 234, 0.3);
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 50px 0;
+            color: #667eea;
+            font-size: 1.8em;
+            position: relative;
+            height: 30px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+        }
+        
+        .divider::before {
+            left: 0;
+        }
+        
+        .divider::after {
+            right: 0;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 40px 30px;
+            }
+            
+            .header {
+                padding: 50px 25px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .story-text {
+                font-size: 1.05em;
+            }
+            
+            .back-button {
+                font-size: 0.85em;
+                padding: 8px 16px;
+            }
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Selection color */
+        ::selection {
+            background: #667eea;
+            color: white;
+        }
+        
+        ::-moz-selection {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="happy-new-year-manya.html" class="back-button">← Back to Card</a>
+            <h1>Where the Rain Stops</h1>
+            <div class="subtitle">A story of mountains, rain, and finding home</div>
+        </div>
+        
+        <div class="content">
+            <p class="story-text">The first time Abhira Rathore saw the mountains, she was still wearing the city's dust.</p>
+
+            <p class="story-text">She had come up the old highway with the windows down and the radio off, chasing a rumour her mother had left her years ago, something quiet about rain on a tin roof and a place above the clouds where her father had kept his heart. It had been a story told to put a child to sleep, and yet she had carried it through every one of her twenty-six years, the way people carry a secret they have not decided to believe yet.</p>
+
+            <p class="story-text">The rain came in to meet her.</p>
+
+            <p class="story-text">It began at the edge of the pine forest and climbed with the car, soft at first against the windshield, then insistent, then a bright white curtain that turned the mountain road into a narrow ribbon between two worlds. The wipers swung and the road unspooled, and the mist rose out of the valley like something breathing. She had meant to keep her eyes on the dashboard. She had meant to be careful.</p>
+
+            <p class="story-text">She looked at the mountains instead, and found she could not look away for even a second.</p>
+
+            <p class="story-text">That was when she saw the man walking along the shoulder with a rifle slung over one shoulder and no umbrella, as though the rain belonged to him and had merely forgotten to mention it.</p>
+
+            <p class="story-text">She would have driven past. She was already past-her hands had already decided, her foot already easing the accelerator-when a memory she had never been given lifted its head inside her. A photograph. A pale figure standing on a ridge. Her mother's voice, blurred with time: If you ever go up there, you'll know him by how little he minds the cold.</p>
+
+            <p class="story-text">Abhira stopped the car.</p>
+
+            <p class="story-text">He came to the window with water running off the brim of his cap and no hurry in him anywhere. He was younger than she had expected and older than he should have been, and his eyes, when they found her, had the particular patience of someone who had already read the ending and was waiting to see whether she'd like it.</p>
+
+            <p class="story-text">"You're lost," he said. It wasn't a question.</p>
+
+            <p class="story-text">"I'm looking for somewhere to stay."</p>
+
+            <p class="story-text">"There's the Ashkotin rest house, twelve kilometres back. The family there will take you in."</p>
+
+            <p class="story-text">"I don't want a rest house." She held his gaze. "I want the cabin above the ridge. The one with the tin roof."</p>
+
+            <p class="story-text">Something crossed his face and was gone before she could name it.</p>
+
+            <p class="story-text">"That cabin's not a hotel," he said quietly. "It's mine."</p>
+
+            <p class="story-text">"Then take me to it."</p>
+
+            <p class="story-text">There was a long moment in which the rain did the talking for both of them. Then he nodded once, the way men do when they have decided to be foolish and intend to enjoy it, and climbed into the car beside her, and the mountain took them both in.</p>
+
+            <div class="divider">❈ ❈ ❈</div>
+
+            <p class="story-text">His name was Rudransh.</p>
+
+            <p class="story-text">He said it as if it were a burden he was passing to her. By the time they reached the cabin-small, warm-windowed, its roof dark with rain-he had said almost nothing else, though his hand on the wheel had closed around the worn place where the leather had been smoothed by years of a single grip. When the door opened and she stepped out into the weather, he shook his head and covered her with his coat before she could argue.</p>
+
+            <p class="story-text">"Humour me," he said. "I'm not going to let the rain have you all to itself."</p>
+
+            <p class="story-text">Inside, the fire he built himself caught slowly, catching at last in a low orange glow. The rain drummed on the roof overhead, and the whole world shrank to a single room: one fire, the smell of wet pine and woodsmoke and wool. He made her tea without asking how she took it, and she did not ask how he knew, and the silence between them was not the empty kind.</p>
+
+            <p class="story-text">"You're going to tell me why you came up here eventually," he said, when the storm had settled into something that could be lived with.</p>
+
+            <p class="story-text">Abhira turned her cup in her hands. "My mother knew this place. She used to tell me it was where the rain stopped."</p>
+
+            <p class="story-text">His face did not change. That was how she knew he was listening.</p>
+
+            <p class="story-text">"She died in March," Abhira said. "My father did, too. They died the way people die in my family-quietly, and a long way from each other. But she left me a map, and a name, and the feeling that there was something up there that belonged to me. So here I am." She looked up. "What's your part in it, Rudransh? Because you didn't have to walk me up this mountain."</p>
+
+            <p class="story-text">"I know."</p>
+
+            <p class="story-text">"Then why?"</p>
+
+            <p class="story-text">He looked at her for a long moment. Outside, the rain turned to hail and back again, and the fire threw its shadows across his face like a question.</p>
+
+            <p class="story-text">"Because your mother's name was in my father's ledger," he said, "and I have spent ten years trying to understand what that means."</p>
+
+            <div class="divider">❈ ❈ ❈</div>
+
+            <p class="story-text">The rain kept them in the cabin for three days.</p>
+
+            <p class="story-text">They talked the way the stranded talk: honestly, because there was no other way to pass the time. He told her about the orchards above the ridge, planted by a great-uncle who had come up here to disappear and ended up remembered anyway. He told her how he had come back to the mountains after years of owing the city his labour and his patience, and how the cold had taught him to be slower, and that being slower had saved him.</p>
+
+            <p class="story-text">She told him about the city, which had not taught her to be slow. She told him about the man she had almost married and the door she had almost let close behind her, and he listened without asking the questions other men asked.</p>
+
+            <p class="story-text">On the second night she found a photograph in a drawer. A young man in a dusty coat, standing on a rock with the whole valley behind him, smiling in a way she had not yet seen Rudransh smile.</p>
+
+            <p class="story-text">"Your father?" she guessed.</p>
+
+            <p class="story-text">"My father," he said, and something in his voice shut like a door. "He came from the city too. He stayed."</p>
+
+            <p class="story-text">"And your mother?"</p>
+
+            <p class="story-text">"She left."</p>
+
+            <p class="story-text">The rain fell, and the fire answered it, and neither of them spoke again for a long while.</p>
+
+            <p class="story-text">On the third evening, she asked him what the city had been like for him.</p>
+
+            <p class="story-text">He said it had been a kind of prison that had never bothered with locked doors. Men had spoken to him in tones they would not have used with anyone they respected, and he had learned to be a different person there-harder, colder, the kind of man who could keep a ledger straight and a heart closed. "And then I came home," he said, "and I found I had forgotten how to be anyone else. Until now." He said it with wonder, as though it had not occurred to him that the forgetting might be undone.</p>
+
+            <div class="divider">❈ ❈ ❈</div>
+
+            <p class="story-text">The road was passable on the fourth morning.</p>
+
+            <p class="story-text">They walked to the ridge above the cabin, where the clouds were ragged and the peaks showed themselves one dark shoulder at a time. Below them the valley was a long silver breath. Abhira stood at the edge of the world and felt the old city falling away from her, the way a coat slides off a shoulder it never really fitted.</p>
+
+            <p class="story-text">"I don't want to go down," she said.</p>
+
+            <p class="story-text">"You have a life down there."</p>
+
+            <p class="story-text">"Not the one I want."</p>
+
+            <p class="story-text">She did not turn. She heard him come to stand beside her, felt his presence at her shoulder before she felt his hand, and then his hand was there, and she held it without ceremony while the mountains watched.</p>
+
+            <p class="story-text">"Then don't go down yet," he said. "Stay a while. The orchards need hands, and the cabin needs... someone who knows how to make tea."</p>
+
+            <p class="story-text">"I make terrible tea."</p>
+
+            <p class="story-text">"I know," he said. "I've been drinking it for four days."</p>
+
+            <p class="story-text">She laughed, and the sound startled them both, and it occurred to her that she had not truly laughed since the spring.</p>
+
+            <p class="story-text">"I can't promise you much," he said. "The mountain doesn't give much. But it gives enough. And I've learned to be a man who is enough. If that's worth something to you-" He stopped himself, and then smiled, and it was the first truly unguarded smile she had ever seen on him. "Then it's raining, and it's beautiful, and I'd like to spend the rest of it with you."</p>
+
+            <p class="story-text">The clouds chose that moment to open.</p>
+
+            <p class="story-text">The first light came over the ridge in a broad, watercolour wash of gold-gold on grey, the peaks warming like bread, the valley below still full of soft silver fog. Abhira let out a breath she had not known she was holding, the way people do when they finally see a thing they have been waiting their whole lives to see.</p>
+
+            <p class="story-text">"It always does this after the rain," he said quietly. "People come up here looking for the view. They don't know it's the weather that makes it."</p>
+
+            <p class="story-text">"Then I came for the weather too."</p>
+
+            <p class="story-text">She turned to him. He was looking at her with something she would spend years learning to name and never quite find the word for-the look of a man who had braced himself for the world to be one way, and had come out of his own weather to find it another.</p>
+
+            <p class="story-text">"I'm going to stay," she said. "Not because of the orchards. Not even because of the rain." She lifted her chin. "Because I think I found what my mother's map was for."</p>
+
+            <p class="story-text">He did not say anything. He only took her hand again and led her down through the wet grass toward the cabin, and the rain began once more at the edge of the pine forest, soft and certain and climbing, and this time it was not a stranger.</p>
+
+            <div class="divider">❈ ❈ ❈</div>
+
+            <p class="story-text">That night, the storm came back with the dark.</p>
+
+            <p class="story-text">The fire burned low and the window ran silver with rain. Abhira stood close to Rudransh because the room was small and the cold was large, and when the wind shook the glass he did not move away.</p>
+
+            <p class="story-text">"Tell me to move," he said.</p>
+
+            <p class="story-text">She did not.</p>
+
+            <p class="story-text">He reached past her to straighten the curtain, his forearm brushing her shoulder, and left it there, close enough that she could feel the heat of him without the weight.</p>
+
+            <p class="story-text">"That's a dangerous way to answer me," he said against her ear.</p>
+
+            <p class="story-text">"You asked a dangerous question."</p>
+
+            <p class="story-text">His fingers found the collar of her shirt, traced the line of it slowly, knuckles skimming the skin at her throat, and stopped at the first button without opening it. Her breath flattened. He heard it and smiled, and she felt the smile against her hair.</p>
+
+            <p class="story-text">"Say no," he murmured, "and I'll go out and sleep in the rain and never mention it again."</p>
+
+            <p class="story-text">"You'd catch a fever."</p>
+
+            <p class="story-text">"That's not a no."</p>
+
+            <p class="story-text">"I know."</p>
+
+            <p class="story-text">He undressed her the way he did everything, unhurried and thorough, each button giving way under his hands while his mouth waited somewhere else and only returned, patient and unbearable, when she thought she would have to ask. He made her ask. He was cruel about it-lips at her jaw, her neck, the hollow of her shoulder, retreating each time she leaned in-and when she finally said his name like a demand he laughed, low and quiet, and gave her his mouth and would not stop.</p>
+
+            <p class="story-text">Afterward, she lay with her cheek against his chest and the rain softening overhead.</p>
+
+            <p class="story-text">"Say you don't regret it," he murmured.</p>
+
+            <p class="story-text">"I don't." She pressed her mouth to the warm skin over his heart. "Ask me again tomorrow."</p>
+
+            <p class="story-text">He laughed-low, tired, half asleep-and held her closer. Outside, the storm folded itself into a whisper. Inside, Abhira listened to the slow, steady rhythm of him and let herself drift, safe in the one place she had never expected to find it.</p>
+
+            <div class="divider">❈ ❈ ❈</div>
+
+            <p class="story-text">By the next jungle, the summer was fat with green and the orchard was holding its own against the sky. Abhira learned to walk the ridge without checking the weather first. She learned the names of the mountain's moods-the wrong way the wind came over the eastern shoulder before a storm, the particular colour of the light that meant no rain for days. She learned to make better tea, and Rudransh told her-quietly, in the dark, without ceremony-that there had never been anything wrong with it in the first place.</p>
+
+            <p class="story-text">One evening she found him sorting apples for the market with the ledger open on his knee, a pencil behind his ear and his sleeves rolled up to the elbow, so absorbed that he did not hear her on the grass. She stood in the doorway and watched the last gold light fall across his hands, and the thing she felt was not the thing she had felt standing at the edge of the valley that first morning. It was something slower and more dangerous, something that would not leave willingly.</p>
+
+            <p class="story-text">"Why me?" she asked, when he looked up.</p>
+
+            <p class="story-text">He set the ledger aside.</p>
+
+            <p class="story-text">"Because you knocked," he said. "And because you stayed. And because when I told you about my city-" He paused, and something crossed his face that she had never seen there and never forgot. "You didn't flinch."</p>
+
+            <p class="story-text">The next morning the weather turned again. But the road was not their enemy any more, only a way of coming and going.</p>
+
+            <p class="story-text">Near dawn the rain thinned to a whisper, and the first grey light found the top of the range. Abhira stood on the ridge with a shawl around her shoulders and Rudransh beside her, watching the mountains emerge from the mist, one dark ridge at a time.</p>
+
+            <p class="story-text">"I want to come back," she said.</p>
+
+            <p class="story-text">"Then we will," he said. "It'll be raining."</p>
+
+            <p class="story-text">"Even if it isn't?"</p>
+
+            <p class="story-text">He smiled, and reached for her hand again. "Then we'll come anyway. But the mountains," he added, "it's nicer when it rains."</p>
+        </div>
+        
+        <div class="footer">
+            "The mountains don't give much. But they give enough."
+        </div>
+    </div>
+</body>
+</html>
